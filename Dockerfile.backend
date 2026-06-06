@@ -1,0 +1,21 @@
+# Backend Dockerfile - CSWS Decision Support Tool
+FROM node:18-alpine
+
+WORKDIR /app
+
+# Copy root package.json and install backend dependencies
+COPY package.json ./
+RUN npm install --production
+
+# Copy backend code
+COPY backend/ ./backend
+
+# Expose API port
+EXPOSE 5000
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD node -e "require('http').get('http://localhost:5000/api/health', (r) => {if (r.statusCode !== 200) throw new Error(r.statusCode)})"
+
+# Start backend server
+CMD ["node", "backend/server.js"]

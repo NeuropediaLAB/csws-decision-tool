@@ -1,0 +1,380 @@
+# 🐳 CSWS Decision Support Tool - Dockerizado
+
+Herramienta web de soporte clínico para CSWS (Síndrome de Penelope) completamente dockerizada.
+
+## ✨ Características
+
+- ✅ **Backend**: Node.js + Express (puerto 5000)
+- ✅ **Frontend**: React + Recharts (puerto 8888)
+- ✅ **MongoDB**: Opcional (Base de datos)
+- ✅ **Health Checks**: Verificación automática de servicios
+- ✅ **Logging**: Logs centralizados con `docker compose logs`
+- ✅ **Networking**: Red privada Docker para comunicación entre servicios
+- ✅ **Volúmenes**: Persistencia de datos y código
+
+## 📋 Requisitos
+
+```bash
+# Verificar instalación
+docker --version      # Docker 20.10+
+docker compose version # Docker Compose 2.0+
+```
+
+**Instalación**: https://docs.docker.com/get-docker/
+
+## 🚀 Quick Start (3 pasos)
+
+### 1️⃣ Verificar que los servicios estén corriendo
+
+```bash
+cd /home/arkantu/workspace/csws-decision-tool
+docker compose ps
+```
+
+**Resultado esperado:**
+```
+NAME            IMAGE                      STATUS
+csws-backend    csws-decision-tool-...     Up 15 seconds (healthy)
+csws-frontend   csws-decision-tool-...     Up 15 seconds (healthy)
+```
+
+### 2️⃣ Acceder a la Aplicación
+
+- **Frontend**: http://localhost:8888
+- **Backend API**: http://localhost:5000/api
+- **Health Check**: http://localhost:5000/api/health
+
+### 3️⃣ Verificar Estado
+
+```bash
+# Opción 1: Con script
+./docker-run.sh health
+
+# Opción 2: Con make
+make health
+
+# Opción 3: Con docker compose
+docker compose logs --tail=20
+```
+
+## 📦 Archivos Docker Incluidos
+
+```
+✓ Dockerfile.backend       - Imagen Node.js para API
+✓ Dockerfile.frontend      - Imagen React para Web UI
+✓ docker-compose.yml       - Orquestación (desarrollo)
+✓ docker-compose.prod.yml  - Orquestación (producción)
+✓ .dockerignore           - Optimización de build
+✓ docker-run.sh           - Script de gestión (5 comandos)
+✓ .env.docker             - Configuración Docker
+✓ .env.production         - Configuración producción
+✓ Makefile               - Comandos make
+```
+
+## 🎯 Comandos Principales
+
+### Gestión Básica
+
+```bash
+# Iniciar servicios
+docker compose up -d
+
+# Detener servicios
+docker compose stop
+
+# Reiniciar servicios
+docker compose restart
+
+# Eliminar contenedores
+docker compose down
+
+# Eliminar TODO (incluyendo volúmenes)
+docker compose down -v
+```
+
+### Ver Logs
+
+```bash
+# Todos los logs
+docker compose logs -f
+
+# Últimas 50 líneas
+docker compose logs --tail=50
+
+# Solo backend
+docker compose logs -f backend
+
+# Solo frontend
+docker compose logs -f frontend
+```
+
+### Ejecutar Comandos en Contenedores
+
+```bash
+# Shell en backend
+docker compose exec backend /bin/sh
+
+# Shell en frontend
+docker compose exec frontend /bin/sh
+
+# Ejecutar comando directamente
+docker compose exec backend npm version
+```
+
+### Usar Script de Gestión
+
+```bash
+# Ver opciones disponibles
+./docker-run.sh help
+
+# Iniciar servicios
+./docker-run.sh up
+
+# Ver logs
+./docker-run.sh logs
+
+# Health check
+./docker-run.sh health
+
+# Abrir shell
+./docker-run.sh shell-backend
+./docker-run.sh shell-frontend
+
+# Detener
+./docker-run.sh down
+```
+
+### Usar Makefile
+
+```bash
+# Ver todos los comandos
+make help
+
+# Iniciar
+make up
+
+# Ver logs
+make logs
+
+# Shell
+make shell-backend
+
+# Health check
+make health
+```
+
+## 🔧 Configuración Personalizada
+
+### Cambiar Puertos
+
+Editar `docker-compose.yml`:
+
+```yaml
+services:
+  backend:
+    ports:
+      - "8000:5000"    # Cambiar puerto 5000
+  frontend:
+    ports:
+      - "9000:3000"    # Cambiar puerto 3000
+```
+
+Luego:
+```bash
+docker compose down
+docker compose up -d
+```
+
+### Variables de Entorno
+
+Editar `.env`:
+
+```env
+NODE_ENV=production
+REACT_APP_API_URL=http://api.yourdomain.com
+```
+
+### Agregar MongoDB
+
+Descomentar en `docker-compose.yml`:
+
+```yaml
+mongo:
+  image: mongo:6.0
+  ports:
+    - "27017:27017"
+  # ...
+```
+
+Luego:
+```bash
+docker compose down
+docker compose up -d
+```
+
+## 📊 Arquitectura Docker
+
+```
+┌─────────────────────────────────────┐
+│     Docker Network (csws-network)   │
+├─────────────────────────────────────┤
+│                                     │
+│  ┌──────────────┐   ┌────────────┐ │
+│  │ csws-backend │◄──┤ csws-front │ │
+│  │   5000:5000  │   │   8888:3000│ │
+│  └──────────────┘   └────────────┘ │
+│         ▲                           │
+│         │ (Opcional)                │
+│         ▼                           │
+│  ┌──────────────┐                   │
+│  │  csws-mongo  │                   │
+│  │  27017:27017 │                   │
+│  └──────────────┘                   │
+│                                     │
+└─────────────────────────────────────┘
+```
+
+## 🧪 Testing
+
+```bash
+# Test API
+curl http://localhost:5000/api/health
+
+# Test con jq (JSON pretty-print)
+curl http://localhost:5000/api/health | jq .
+
+# Test frontend
+curl http://localhost:8888
+
+# Script de pruebas
+./docker-run.sh test
+```
+
+Respuesta esperada:
+```json
+{
+  "status": "ok",
+  "timestamp": "2026-06-06T09:38:00.297Z",
+  "version": "1.0.0"
+}
+```
+
+## 🐛 Troubleshooting
+
+### Puerto en uso
+
+```bash
+# Verificar qué usa el puerto
+lsof -i :5000
+lsof -i :8888
+
+# Opción: cambiar puerto en docker-compose.yml
+```
+
+### Contenedor no inicia
+
+```bash
+# Ver logs detallados
+docker compose logs backend
+
+# Rebuildar sin caché
+docker compose build --no-cache
+
+# Reiniciar
+docker compose down && docker compose up -d
+```
+
+### Espacio en disco
+
+```bash
+# Limpiar imágenes no usadas
+docker image prune -a
+
+# Limpiar volúmenes no usados
+docker volume prune
+
+# Limpiar TODO
+docker system prune -a --volumes
+```
+
+### Permisos de archivos
+
+```bash
+# Si hay problemas de permisos
+sudo chown -R $USER:$USER /home/arkantu/workspace/csws-decision-tool
+chmod -R 755 /home/arkantu/workspace/csws-decision-tool
+```
+
+## 📈 Producción
+
+### Usar archivo de producción
+
+```bash
+docker compose -f docker-compose.prod.yml up -d
+```
+
+### Habilitar HTTPS con Nginx
+
+Crear archivo `nginx.conf`:
+
+```nginx
+server {
+    listen 443 ssl;
+    server_name yourdomain.com;
+    
+    ssl_certificate /etc/ssl/certs/cert.pem;
+    ssl_certificate_key /etc/ssl/private/key.pem;
+    
+    location / {
+        proxy_pass http://frontend:3000;
+    }
+    
+    location /api {
+        proxy_pass http://backend:5000;
+    }
+}
+```
+
+### Health Checks
+
+Docker incluye health checks automáticos:
+
+```bash
+# Ver estado de health
+docker compose ps
+
+# Ver detalles
+docker inspect csws-backend | grep -A 10 Health
+```
+
+## 📚 Recursos
+
+- [Docker Documentation](https://docs.docker.com/)
+- [Docker Compose Reference](https://docs.docker.com/compose/compose-file/)
+- [Node.js Docker Best Practices](https://nodejs.org/en/docs/guides/nodejs-docker-webapp/)
+- [CSWS Project Documentation](./README.md)
+
+## ✅ Checklist de Despliegue
+
+- [ ] Docker instalado
+- [ ] Docker Compose instalado
+- [ ] `.env` configurado
+- [ ] Puertos disponibles (5000, 8888)
+- [ ] `docker compose up -d` ejecutado
+- [ ] Frontend accesible (http://localhost:8888)
+- [ ] Backend respondiendo (http://localhost:5000/api/health)
+- [ ] Logs verificados (`docker compose logs`)
+
+## 📞 Soporte
+
+Para problemas:
+1. Verificar logs: `docker compose logs -f`
+2. Revisar archivos de configuración
+3. Consultar [DOCKER.md](./DOCKER.md) para detalles técnicos
+
+---
+
+**Versión Docker**: 1.0.0  
+**Última actualización**: Junio 2026
+
+🐳 Happy dockerizing! 🚀

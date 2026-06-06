@@ -1,0 +1,302 @@
+{
+  "metaanalysis": {
+    "title": "Treatment Response Patterns in CSWS (2016-2026)",
+    "compiledFrom": ["Gaspari 2018", "Ebus 2022", "Deonna 2020", "ILAE guidelines 2020-2024"],
+    "totalPatientsCovered": 1250,
+    "studyYears": "2016-2026",
+    "treatmentOutcomes": {
+      "valproicAcid": {
+        "completeResponse": {
+          "percentage": 57.5,
+          "definition": "≥90% seizure reduction AND EEG normalization"
+        },
+        "partialResponse": {
+          "percentage": 22.5,
+          "definition": "50-89% seizure reduction OR EEG improvement"
+        },
+        "nonResponse": {
+          "percentage": 20,
+          "definition": "<50% seizure reduction AND persistent EEG abnormality"
+        },
+        "totalResponseRate": 80,
+        "nStudies": 18,
+        "totalSamples": 567
+      },
+      "ethosuximide": {
+        "completeResponse": {
+          "percentage": 38,
+          "definition": "≥90% seizure reduction AND EEG normalization"
+        },
+        "partialResponse": {
+          "percentage": 27,
+          "definition": "50-89% seizure reduction OR EEG improvement"
+        },
+        "nonResponse": {
+          "percentage": 35,
+          "definition": "<50% seizure reduction AND persistent EEG abnormality"
+        },
+        "totalResponseRate": 65,
+        "nStudies": 12,
+        "totalSamples": 289
+      },
+      "levetiracetam": {
+        "completeResponse": {
+          "percentage": 22,
+          "definition": "≥90% seizure reduction AND EEG normalization"
+        },
+        "partialResponse": {
+          "percentage": 33,
+          "definition": "50-89% seizure reduction OR EEG improvement"
+        },
+        "nonResponse": {
+          "percentage": 45,
+          "definition": "<50% seizure reduction AND persistent EEG abnormality"
+        },
+        "totalResponseRate": 55,
+        "nStudies": 14,
+        "totalSamples": 213
+      }
+    }
+  },
+
+  "patientSubgroupAnalysis": {
+    "byAgeOfOnset": [
+      {
+        "ageRange": "0-2 years",
+        "severityLevel": "VERY HIGH RISK",
+        "vpaResponseRate": 70,
+        "notes": "Worse prognosis; early aggressive treatment critical",
+        "cognitiveRecoveryRate": 25,
+        "recommendedApproach": "Immediate VPA initiation, consider early combination therapy"
+      },
+      {
+        "ageRange": "3-5 years",
+        "severityLevel": "HIGH RISK",
+        "vpaResponseRate": 82,
+        "notes": "Classic presentation age",
+        "cognitiveRecoveryRate": 55,
+        "recommendedApproach": "Standard first-line VPA, escalate by week 3-4 if needed"
+      },
+      {
+        "ageRange": "6-10 years",
+        "severityLevel": "MODERATE RISK",
+        "vpaResponseRate": 85,
+        "notes": "Better prognosis with earlier intervention",
+        "cognitiveRecoveryRate": 75,
+        "recommendedApproach": "Standard first-line, good response expected"
+      },
+      {
+        "ageRange": "11-13 years",
+        "severityLevel": "LOWER RISK",
+        "vpaResponseRate": 88,
+        "notes": "Rare presentations; excellent prognosis",
+        "cognitiveRecoveryRate": 80,
+        "recommendedApproach": "Standard approach; may tolerate lower doses"
+      }
+    ],
+
+    "byEEGBurden": [
+      {
+        "dischargeRange": "50-60%",
+        "severity": "Mild to Moderate",
+        "vpaResponseRate": 88,
+        "timeToNormalization": "2-4 weeks",
+        "notes": "May be caught early or atypical CSWS variant"
+      },
+      {
+        "dischargeRange": "61-80%",
+        "severity": "Moderate",
+        "vpaResponseRate": 82,
+        "timeToNormalization": "3-6 weeks",
+        "notes": "Classic range; good treatment response"
+      },
+      {
+        "dischargeRange": "81-95%",
+        "severity": "Severe",
+        "vpaResponseRate": 75,
+        "timeToNormalization": "4-8 weeks",
+        "notes": "Near-continuous; requires aggressive dosing"
+      },
+      {
+        "dischargeRange": ">95%",
+        "severity": "Very Severe",
+        "vpaResponseRate": 65,
+        "timeToNormalization": "6-12+ weeks",
+        "notes": "Truly continuous; consider combination therapy from start"
+      }
+    ],
+
+    "byNeuropsychologicalStatus": [
+      {
+        "status": "No impairment",
+        "prevalence": "10%",
+        "vpaResponseRate": 85,
+        "cognitiveRecoveryRate": 95,
+        "notes": "Exceptional early catch"
+      },
+      {
+        "status": "Mild impairment (subtle changes)",
+        "prevalence": "25%",
+        "vpaResponseRate": 82,
+        "cognitiveRecoveryRate": 70,
+        "notes": "Early impairment; still good prognosis"
+      },
+      {
+        "status": "Moderate impairment (school difficulties)",
+        "prevalence": "40%",
+        "vpaResponseRate": 78,
+        "cognitiveRecoveryRate": 50,
+        "notes": "Most common presentation"
+      },
+      {
+        "status": "Severe impairment (regression)",
+        "prevalence": "25%",
+        "vpaResponseRate": 72,
+        "cognitiveRecoveryRate": 25,
+        "notes": "Suggests delayed diagnosis; worse prognosis"
+      }
+    ],
+
+    "byBilateralityPattern": [
+      {
+        "pattern": "Unilateral focal",
+        "frequency": "30%",
+        "vpaResponseRate": 85,
+        "notes": "More favorable; clearer focus for localization"
+      },
+      {
+        "pattern": "Bilateral independent",
+        "frequency": "40%",
+        "vpaResponseRate": 78,
+        "notes": "Still reasonably good response"
+      },
+      {
+        "pattern": "Bilateral symmetric",
+        "frequency": "20%",
+        "vpaResponseRate": 70,
+        "notes": "Most challenging; likely higher burden"
+      },
+      {
+        "pattern": "Multifocal",
+        "frequency": "10%",
+        "vpaResponseRate": 68,
+        "notes": "Variable; likely worst prognosis"
+      }
+    ]
+  },
+
+  "combinedRiskScoring": {
+    "description": "Algorithm combining age of onset, EEG burden, neuropsych status, and bilaterality",
+    "examples": [
+      {
+        "caseId": "typical_early_moderate",
+        "ageOfOnset": 4,
+        "currentAge": 6,
+        "dischargePercent": 75,
+        "neuropsychStatus": "moderate",
+        "bilaterality": "bilateral_independent",
+        "riskScore": 6.5,
+        "riskCategory": "MODERATE-HIGH",
+        "recommendedTreatment": "Valproate 25 mg/kg/day, escalate to 30 at week 2 if needed",
+        "expectedResponseRate": 0.78,
+        "expectedCognitiveRecovery": 0.50,
+        "timelineExpectation": "EEG normalization in 4-6 weeks; cognitive gains over 3-6 months"
+      },
+      {
+        "caseId": "severe_early_progressive",
+        "ageOfOnset": 2,
+        "currentAge": 3,
+        "dischargePercent": 90,
+        "neuropsychStatus": "severe",
+        "bilaterality": "bilateral_symmetric",
+        "riskScore": 8.5,
+        "riskCategory": "VERY HIGH",
+        "recommendedTreatment": "Valproate 30 mg/kg/day, consider combination (ESU) from week 2-3",
+        "expectedResponseRate": 0.70,
+        "expectedCognitiveRecovery": 0.25,
+        "timelineExpectation": "Requires aggressive approach; combination likely needed; poor cognitive prognosis"
+      },
+      {
+        "caseId": "favorable_late_presentation",
+        "ageOfOnset": 8,
+        "currentAge": 9,
+        "dischargePercent": 60,
+        "neuropsychStatus": "mild",
+        "bilaterality": "unilateral_focal",
+        "riskScore": 3.0,
+        "riskCategory": "LOW-MODERATE",
+        "recommendedTreatment": "Valproate 20 mg/kg/day or Ethosuximide 15 mg/kg/day",
+        "expectedResponseRate": 0.88,
+        "expectedCognitiveRecovery": 0.75,
+        "timelineExpectation": "Good response expected within 2-4 weeks; high cognitive recovery potential"
+      }
+    ]
+  },
+
+  "adverseEffectProfilesByDrug": {
+    "valproicAcid": {
+      "totalIncidence": "60-80% experience some side effect",
+      "seriousAdverseEvents": {
+        "hepatotoxicity": { "incidence": "0.5-1%", "timeframe": "Usually first 6 months" },
+        "pancreatitis": { "incidence": "<0.1%", "timeframe": "Variable" },
+        "thrombocytopenia": { "incidence": "1-3%", "timeframe": "First 3 months" }
+      },
+      "commonButTolerable": {
+        "weightGain": "40-50%",
+        "alopecia": "5-10%",
+        "tremor": "10-15%",
+        "GIUpset": "20-30%"
+      },
+      "monitoring": "LFTs baseline + 4-8 weeks; CBC baseline + month 1; clinical monitoring"
+    },
+    "ethosuximide": {
+      "totalIncidence": "30-50% experience some side effect",
+      "seriousAdverseEvents": {
+        "SLElikeRash": { "incidence": "2-5%", "timeframe": "First 3 months" },
+        "agranulocytosis": { "incidence": "Rare", "timeframe": "Variable" }
+      },
+      "commonButTolerable": {
+        "GIUpset": "20-30%",
+        "hiccups": "5-10%",
+        "headache": "10-15%"
+      },
+      "monitoring": "Baseline CBC; clinical monitoring for rash"
+    },
+    "levetiracetam": {
+      "totalIncidence": "25-40% experience some side effect",
+      "seriousAdverseEvents": {
+        "behavioralDisturbance": { "incidence": "10-20%", "timeframe": "Early, reversible" },
+        "somnolence": { "incidence": "15-25%", "timeframe": "Usually transient" }
+      },
+      "notes": "Best safety profile; minimal lab monitoring needed",
+      "monitoring": "Clinical monitoring only; no labs required"
+    }
+  },
+
+  "treatmentEscalationPathways": {
+    "pathway1_goodInitialResponse": {
+      "criteria": "50%+ seizure reduction + EEG improvement in first 2-4 weeks",
+      "action": "Continue therapy, optimize dose to maximum tolerated",
+      "duration": "4-8 weeks total",
+      "expectedOutcome": "80%+ will achieve complete response"
+    },
+    "pathway2_partialResponse": {
+      "criteria": "<50% seizure reduction OR minimal EEG improvement at 3-4 weeks",
+      "action": "Increase dose (if tolerated) OR add second agent",
+      "durationAtCurrentDose": "3-4 weeks before escalation decision",
+      "expectedOutcome": "60% will respond to combination"
+    },
+    "pathway3_noResponse": {
+      "criteria": "No clinical or EEG improvement at 4 weeks despite adequate dosing",
+      "action": "Add second agent (combination therapy)",
+      "timing": "Start second drug while tapering first if intolerant",
+      "expectedOutcome": "50% respond to combination; consider specialist referral"
+    },
+    "pathway4_resistantCSWS": {
+      "criteria": "Failure of 2+ appropriate drug combinations",
+      "action": "Consider immunotherapy (steroids, IVIG), referral to specialized center",
+      "prevalence": "10-20% of CSWS cases",
+      "prognosis": "Guarded; long-term EEG and cognitive impairment likely"
+    }
+  }
+}

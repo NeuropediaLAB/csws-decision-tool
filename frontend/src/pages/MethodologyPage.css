@@ -1,0 +1,506 @@
+.methodology-page {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding-bottom: 3rem;
+}
+
+.methodology-header {
+  background: rgba(0, 0, 0, 0.2);
+  color: white;
+  padding: 3rem 2rem;
+  text-align: center;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.methodology-header h1 {
+  font-size: 2.5rem;
+  margin: 0;
+  margin-bottom: 0.5rem;
+}
+
+.methodology-header p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin: 0;
+}
+
+/* Tab Navigation */
+.tab-navigation {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1.5rem 2rem;
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.tab-button {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  background: #f3f4f6;
+  color: #666;
+  cursor: pointer;
+  border-radius: 4px 4px 0 0;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+.tab-button:hover {
+  background: #e5e7eb;
+  color: #333;
+}
+
+.tab-button.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-bottom: 3px solid #667eea;
+}
+
+/* Main Content */
+.methodology-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.content-section {
+  background: white;
+  border-radius: 8px;
+  padding: 2.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  margin-bottom: 2rem;
+}
+
+.content-section h2 {
+  color: #333;
+  font-size: 2rem;
+  margin: 0 0 2rem 0;
+  padding-bottom: 1rem;
+  border-bottom: 3px solid #667eea;
+}
+
+.content-section h3 {
+  color: #333;
+  font-size: 1.4rem;
+  margin: 1.5rem 0 1rem 0;
+}
+
+.content-section h4 {
+  color: #555;
+  font-size: 1.1rem;
+  margin: 1rem 0 0.5rem 0;
+}
+
+/* Overview Grid */
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.overview-card {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+  border: 1px solid #667eea;
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.overview-card h3 {
+  color: #667eea;
+  margin-top: 0;
+}
+
+.overview-card p {
+  margin: 0.5rem 0;
+  color: #555;
+  line-height: 1.6;
+}
+
+.overview-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0;
+}
+
+.overview-card li {
+  padding: 0.3rem 0 0.3rem 1.5rem;
+  position: relative;
+  color: #555;
+}
+
+.overview-card li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: #667eea;
+  font-weight: bold;
+}
+
+/* Methods */
+.method-subsection {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: #f9fafb;
+  border-left: 4px solid #667eea;
+  border-radius: 4px;
+}
+
+.criteria-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.criteria-column {
+  background: white;
+  padding: 1rem;
+  border-radius: 4px;
+  border: 1px solid #e5e7eb;
+}
+
+.criteria-column h4 {
+  color: #667eea;
+  margin-top: 0;
+}
+
+.criteria-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.criteria-column li {
+  padding: 0.5rem 0 0.5rem 1.5rem;
+  position: relative;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.criteria-column li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: #22c55e;
+  font-weight: bold;
+}
+
+.methods-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.method-item {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 1.5rem;
+  border-left: 4px solid #667eea;
+}
+
+.method-item h4 {
+  color: #667eea;
+  margin-top: 0;
+}
+
+/* Statistics Cards */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.stats-card {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  border: 2px solid #667eea;
+  border-radius: 8px;
+  padding: 2rem;
+}
+
+.stats-card h3 {
+  color: #667eea;
+  margin-top: 0;
+}
+
+.stat-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  background: white;
+  border-radius: 4px;
+  border-left: 3px solid #667eea;
+}
+
+.stat-row span {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.stat-row strong {
+  color: #333;
+  font-size: 1.1rem;
+}
+
+/* Hypothesis Testing */
+.hypothesis-section {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: #f9fafb;
+  border-radius: 8px;
+  border-left: 4px solid #667eea;
+}
+
+.test-box {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.test-result {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 1.5rem;
+  text-align: center;
+  border-top: 3px solid #667eea;
+}
+
+.test-result h4 {
+  color: #667eea;
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+
+.large-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #333;
+  margin: 0.5rem 0;
+}
+
+.small-text {
+  font-size: 0.9rem;
+  color: #666;
+  margin: 0;
+}
+
+.small-text.significant,
+.small-text.heterogeneous {
+  color: #667eea;
+  font-weight: 600;
+}
+
+.small-text.significant::before {
+  content: '✓ ';
+  color: #22c55e;
+}
+
+/* Clinical Significance */
+.clinical-section {
+  margin: 2rem 0;
+}
+
+.efficacy-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.efficacy-table thead {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.efficacy-table th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+}
+
+.efficacy-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  color: #555;
+}
+
+.efficacy-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+.efficacy-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.nnt-good {
+  color: #22c55e;
+  font-weight: 600;
+}
+
+.nnt-fair {
+  color: #f59e0b;
+  font-weight: 600;
+}
+
+.nnt-poor {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+/* Interpretation Box */
+.interpretation-box {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.05) 0%, rgba(59, 130, 246, 0.05) 100%);
+  border-left: 4px solid #22c55e;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.interpretation-box h4 {
+  color: #22c55e;
+  margin-top: 0;
+}
+
+.interpretation-box p {
+  color: #555;
+  line-height: 1.8;
+  margin-bottom: 0;
+}
+
+/* References */
+.references-section {
+  max-width: 1200px;
+  margin: 3rem auto 0;
+  padding: 2.5rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.references-section h2 {
+  color: #333;
+  font-size: 1.8rem;
+  margin: 0 0 1.5rem 0;
+  padding-bottom: 1rem;
+  border-bottom: 3px solid #667eea;
+}
+
+.references-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.reference-item {
+  padding: 1rem;
+  border-left: 4px solid #667eea;
+  background: #f9fafb;
+  border-radius: 4px;
+}
+
+.reference-item p {
+  margin: 0;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* Chart Container */
+.chart-section {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: #f9fafb;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.chart-section h3 {
+  margin-top: 0;
+  color: #333;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .methodology-header {
+    padding: 2rem 1rem;
+  }
+
+  .methodology-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .tab-navigation {
+    padding: 1rem;
+    gap: 0.25rem;
+  }
+
+  .tab-button {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .methodology-content {
+    padding: 1rem;
+  }
+
+  .content-section {
+    padding: 1.5rem;
+  }
+
+  .content-section h2 {
+    font-size: 1.5rem;
+  }
+
+  .overview-grid,
+  .methods-list,
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .criteria-box {
+    grid-template-columns: 1fr;
+  }
+
+  .test-box {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .methodology-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .tab-navigation {
+    padding: 0.75rem;
+  }
+
+  .tab-button {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .content-section {
+    padding: 1rem;
+  }
+
+  .large-value {
+    font-size: 1.5rem;
+  }
+}
